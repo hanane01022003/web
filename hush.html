@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUSH — Luxury Fashion</title>
+<style>
+  :root {
+    --blush: #f5ddd8;
+    --rose: #e8b4a8;
+    --petal: #fceee9;
+    --cream: #fdf8f5;
+    --warm-white: #fffaf8;
+    --deep: #2a1a16;
+    --muted: #8a6a62;
+    --accent: #c97d6e;
+    --light-gray: #f0e8e4;
+    --card-bg: #fff5f2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(253,248,245,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(201,125,110,0.12);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .brand {
+    font-family: 'Georgia', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    color: var(--deep);
+    text-transform: uppercase;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .search-icon {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--rose);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .search-icon:hover { background: var(--blush); border-color: var(--accent); }
+  .search-icon::before {
+    content: '';
+    width: 11px; height: 11px;
+    border: 1.5px solid var(--muted);
+    border-radius: 50%;
+    position: relative;
+    top: -1px; left: -1px;
+    box-shadow: 5px 5px 0 -2px transparent, 4px 4px 0 var(--muted);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--warm-white) 0%, var(--petal) 60%, var(--blush) 100%);
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(5rem, 14vw, 14rem);
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: rgba(201,125,110,0.08);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+    user-select: none;
+  }
+
+  .hero-left {
+    padding: 2rem 1rem 2rem 3rem;
+    z-index: 1;
+  }
+
+  .hero-tagline {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    padding: 3rem 0;
+  }
+
+  /* CSS bag */
+  .bag-wrap {
+    position: relative;
+    width: 220px;
+  }
+
+  .bag-body {
+    width: 220px;
+    height: 260px;
+    background: linear-gradient(135deg, #e8c5bc 0%, #d4998b 40%, #bf7a6a 100%);
+    border-radius: 32px 32px 28px 28px;
+    position: relative;
+    box-shadow:
+      0 30px 80px rgba(191,122,106,0.38),
+      0 8px 24px rgba(191,122,106,0.22),
+      inset 0 2px 8px rgba(255,255,255,0.35),
+      inset 0 -4px 16px rgba(120,60,40,0.18);
+    overflow: hidden;
+  }
+
+  .bag-body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20%; right: 20%;
+    height: 55%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, transparent 100%);
+    border-radius: 0 0 50% 50%;
+  }
+
+  .bag-body::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 30%;
+    background: linear-gradient(180deg, transparent, rgba(100,40,20,0.14));
+    border-radius: 0 0 28px 28px;
+  }
+
+  .bag-clasp {
+    width: 48px; height: 18px;
+    background: linear-gradient(135deg, #e8d0c0, #c9a090, #d8b8a8);
+    border-radius: 12px;
+    position: absolute;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 3px 10px rgba(150,80,60,0.3), inset 0 1px 3px rgba(255,255,255,0.5);
+    z-index: 3;
+  }
+
+  .bag-handle {
+    width: 100px; height: 55px;
+    border: 12px solid transparent;
+    border-top: 12px solid #c08070;
+    border-radius: 60px 60px 0 0;
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    filter: drop-shadow(0 -4px 8px rgba(160,80,60,0.2));
+  }
+
+  .bag-handle::before {
+    content: '';
+    position: absolute;
+    top: -6px; left: -6px; right: -6px;
+    height: 100%;
+    border: 6px solid rgba(255,255,255,0.2);
+    border-radius: 60px 60px 0 0;
+  }
+
+  .bag-stripe {
+    position: absolute;
+    top: 30%; left: 12%; right: 12%;
+    height: 2px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 2px;
+  }
+  .bag-stripe:nth-child(2) { top: 38%; background: rgba(255,255,255,0.14); }
+
+  .bag-shadow {
+    width: 180px; height: 24px;
+    background: radial-gradient(ellipse, rgba(191,122,106,0.28) 0%, transparent 70%);
+    margin: 0 auto;
+  }
+
+  .bag-badge {
+    position: absolute;
+    bottom: 22px; right: -12px;
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(42,26,22,0.22);
+  }
+
+  .hero-right {
+    padding: 2rem 3rem 2rem 1rem;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .hero-desc {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 220px;
+    border-left: 2px solid var(--rose);
+    padding-left: 1rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+  }
+
+  .btn-dark {
+    background: var(--deep);
+    color: var(--cream);
+    box-shadow: 0 6px 24px rgba(42,26,22,0.22);
+  }
+  .btn-dark:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(201,125,110,0.35);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--deep);
+    border: 1.5px solid var(--rose);
+  }
+  .btn-outline:hover {
+    background: var(--blush);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 5;
+  }
+
+  .scroll-hint span {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(180deg, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* ── NEW ARRIVALS ── */
+  .arrivals {
+    background: linear-gradient(160deg, #f9e0d8 0%, #f0cfc5 50%, #e8bdb0 100%);
+    padding: 6rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .arrivals::before {
+    content: 'NEW';
+    position: absolute;
+    top: -2rem;
+    right: -2rem;
+    font-size: 18rem;
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: rgba(201,125,110,0.06);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .section-label {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    text-align: center;
+    color: var(--deep);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 3.5rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.8rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 28px;
+    padding: 2.2rem 1.6rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+    box-shadow: 0 8px 40px rgba(191,122,106,0.14);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--accent), var(--rose));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(191,122,106,0.25);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .eco-badge {
+    position: absolute;
+    top: 1.2rem; right: 1.2rem;
+    background: linear-gradient(135deg, #8db88a, #6a9e66);
+    color: white;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 10px;
+  }
+
+  /* Mini bag shapes for cards */
+  .mini-bag {
+    position: relative;
+    width: 110px;
+    margin-bottom: 0.4rem;
+  }
+
+  .mini-bag-body {
+    width: 110px;
+    height: 130px;
+    border-radius: 18px 18px 14px 14px;
+    position: relative;
+    box-shadow:
+      0 12px 40px rgba(0,0,0,0.12),
+      inset 0 2px 6px rgba(255,255,255,0.4);
+    overflow: hidden;
+  }
+
+  .mini-bag-body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 15%; right: 15%;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+    border-radius: 0 0 50% 50%;
+  }
+
+  .mini-bag-handle {
+    width: 50px; height: 26px;
+    border: 6px solid transparent;
+    border-radius: 30px 30px 0 0;
+    position: absolute;
+    top: -28px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .mini-bag-clasp {
+    width: 24px; height: 9px;
+    border-radius: 6px;
+    position: absolute;
+    top: -2px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+
+  /* card color variants */
+  .card:nth-child(1) .mini-bag-body {
+    background: linear-gradient(135deg, #d4b8c8, #b890a8, #9e6e8e);
+  }
+  .card:nth-child(1) .mini-bag-handle { border-top-color: #9e6e8e; }
+  .card:nth-child(1) .mini-bag-clasp { background: linear-gradient(135deg, #e0c8d8, #c8a0b8); }
+
+  .card:nth-child(2) .mini-bag-body {
+    background: linear-gradient(135deg, #c8d4bc, #a0b890, #7e9e6e);
+  }
+  .card:nth-child(2) .mini-bag-handle { border-top-color: #7e9e6e; }
+  .card:nth-child(2) .mini-bag-clasp { background: linear-gradient(135deg, #d8e4cc, #b0c8a0); }
+
+  .card:nth-child(3) .mini-bag-body {
+    background: linear-gradient(135deg, #c8c8d8, #9898b8, #7070a0);
+  }
+  .card:nth-child(3) .mini-bag-handle { border-top-color: #7070a0; }
+  .card:nth-child(3) .mini-bag-clasp { background: linear-gradient(135deg, #d8d8e8, #b0b0cc); }
+
+  .card-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--deep);
+  }
+
+  .card-price {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.82rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 7rem 3rem;
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-text .section-label { text-align: left; }
+  .about-text .section-title { text-align: left; font-size: 2.4rem; }
+
+  .about-body {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 380px;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+  }
+
+  .blob-1 {
+    width: 260px; height: 260px;
+    background: linear-gradient(135deg, #e8c0b8, #d4988a, #bf7868);
+    top: 20px; left: 30px;
+    opacity: 0.85;
+    box-shadow: 0 20px 60px rgba(191,120,104,0.3);
+    animation: morph1 8s ease-in-out infinite;
+  }
+
+  .blob-2 {
+    width: 200px; height: 200px;
+    background: linear-gradient(135deg, #d8c8e0, #b8a0cc, #9880b4);
+    top: 80px; right: 20px;
+    opacity: 0.7;
+    box-shadow: 0 16px 48px rgba(152,128,180,0.25);
+    animation: morph2 10s ease-in-out infinite;
+  }
+
+  .blob-3 {
+    width: 140px; height: 140px;
+    background: linear-gradient(135deg, #fce8d8, #f0c8a8);
+    bottom: 30px; left: 80px;
+    opacity: 0.9;
+    box-shadow: 0 10px 30px rgba(240,200,168,0.3);
+    animation: morph3 7s ease-in-out infinite;
+  }
+
+  .blob-dot {
+    width: 16px; height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: absolute;
+    top: 140px; right: 60px;
+    box-shadow: 0 0 0 8px rgba(201,125,110,0.15);
+  }
+
+  .blob-ring {
+    width: 80px; height: 80px;
+    border: 3px solid rgba(201,125,110,0.3);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 60px; right: 40px;
+  }
+
+  @keyframes morph1 {
+    0%, 100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+    33% { border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%; }
+    66% { border-radius: 70% 30% 50% 50% / 40% 70% 30% 60%; }
+  }
+
+  @keyframes morph2 {
+    0%, 100% { border-radius: 50% 50% 60% 40% / 60% 40% 50% 50%; }
+    40% { border-radius: 35% 65% 40% 60% / 50% 60% 40% 50%; }
+    70% { border-radius: 65% 35% 55% 45% / 45% 55% 65% 35%; }
+  }
+
+  @keyframes morph3 {
+    0%, 100% { border-radius: 55% 45% 60% 40% / 45% 60% 40% 55%; }
+    50% { border-radius: 40% 60% 45% 55% / 60% 40% 55% 45%; }
+  }
+
+  /* ── FOOTER BRANDING ── */
+  .footer-brand {
+    background: var(--deep);
+    padding: 5rem 3rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 340px;
+    text-align: center;
+  }
+
+  .footer-hush {
+    font-size: clamp(6rem, 18vw, 16rem);
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .footer-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .footer-blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+  .footer-blob-1 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--rose), transparent);
+    top: -80px; left: -80px;
+  }
+  .footer-blob-2 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, var(--accent), transparent);
+    bottom: -60px; right: -60px;
+  }
+  .footer-blob-3 {
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, #d4b0a8, transparent);
+    top: 50%; left: 60%;
+    transform: translate(-50%, -50%);
+  }
+
+  .footer-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+  }
+
+  .footer-logo {
+    font-family: 'Georgia', serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.4em;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+
+  .footer-tagline {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .footer-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--rose); }
+
+  .footer-copy {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.65rem;
+    color: rgba(138,106,98,0.5);
+    letter-spacing: 0.12em;
+    margin-top: 0.5rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .brand { font-size: 1.5rem; }
+    .nav-links a { font-size: 0.68rem; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      gap: 2.5rem;
+    }
+    .hero-left, .hero-right { padding: 0; }
+    .hero-desc { max-width: 100%; border-left: none; border-top: 2px solid var(--rose); padding: 0.8rem 0 0; margin: 0 auto; }
+    .hero-right { align-items: center; }
+    .hero-center { order: -1; }
+
+    .cards-grid { grid-template-columns: 1fr; max-width: 320px; }
+
+    .about {
+      grid-template-columns: 1fr;
+      padding: 4rem 1.5rem;
+      gap: 3rem;
+    }
+    .about-visual { height: 260px; }
+    .blob-1 { width: 180px; height: 180px; }
+    .blob-2 { width: 140px; height: 140px; }
+
+    .arrivals { padding: 4rem 1.5rem; }
+  }
+
+  @media (max-width: 560px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#">Explore</a></li>
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Reviews</a></li>
+  </ul>
+  <div class="brand">HUSH</div>
+  <div class="nav-right">
+    <div class="search-icon" title="Search"></div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg-text">your choice</div>
+
+  <div class="hero-left">
+    <p class="hero-tagline">New Season 2026</p>
+    <h1 class="hero-title">Carry your<br><em>story</em><br>with grace.</h1>
+    <a href="#" class="btn btn-dark">Explore Now</a>
+  </div>
+
+  <div class="hero-center">
+    <div class="bag-wrap">
+      <div class="bag-handle"></div>
+      <div class="bag-body">
+        <div class="bag-clasp"></div>
+        <div class="bag-stripe"></div>
+        <div class="bag-stripe"></div>
+      </div>
+      <div class="bag-badge">Limited Edition</div>
+      <div class="bag-shadow"></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <p class="hero-desc">
+      Timeless silhouettes crafted for the modern woman. Each piece is a quiet statement — refined, intentional, yours.
+    </p>
+    <a href="#arrivals" class="btn btn-outline">Learn More</a>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── NEW ARRIVALS ── -->
+<section class="arrivals" id="arrivals">
+  <p class="section-label">Just In</p>
+  <h2 class="section-title">New Arrivals</h2>
+
+  <div class="cards-grid">
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="eco-badge">Eco</div>
+      <div class="mini-bag">
+        <div class="mini-bag-handle"></div>
+        <div class="mini-bag-body">
+          <div class="mini-bag-clasp"></div>
+        </div>
+      </div>
+      <div class="card-name">Sabrina</div>
+      <div class="card-price">$248</div>
+      <a href="#" class="btn btn-outline">Learn More</a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="mini-bag">
+        <div class="mini-bag-handle"></div>
+        <div class="mini-bag-body">
+          <div class="mini-bag-clasp"></div>
+        </div>
+      </div>
+      <div class="card-name">Brielle</div>
+      <div class="card-price">$312</div>
+      <a href="#" class="btn btn-outline">Learn More</a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="eco-badge">Eco</div>
+      <div class="mini-bag">
+        <div class="mini-bag-handle"></div>
+        <div class="mini-bag-body">
+          <div class="mini-bag-clasp"></div>
+        </div>
+      </div>
+      <div class="card-name">Naomi</div>
+      <div class="card-price">$289</div>
+      <a href="#" class="btn btn-outline">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section>
+  <div class="about">
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Crafted with intention.</h2>
+      <p class="about-body">
+        HUSH was born from a belief that fashion should be a quiet confidence — not a shout. Every bag we create begins with ethically sourced materials and ends with a piece that grows more beautiful with time.
+      </p>
+      <p class="about-body">
+        We design for women who move through the world with purpose. Clean lines, considered details, and a commitment to sustainability guide every collection.
+      </p>
+      <a href="#" class="btn btn-dark">More about us</a>
+    </div>
+
+    <div class="about-visual">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob-dot"></div>
+      <div class="blob-ring"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER BRANDING ── -->
+<footer class="footer-brand">
+  <div class="footer-hush">HUSH</div>
+  <div class="footer-shapes">
+    <div class="footer-blob footer-blob-1"></div>
+    <div class="footer-blob footer-blob-2"></div>
+    <div class="footer-blob footer-blob-3"></div>
+  </div>
+  <div class="footer-content">
+    <div class="footer-logo">HUSH</div>
+    <div class="footer-tagline">Quiet Luxury — Est. 2021</div>
+    <div class="footer-divider"></div>
+    <ul class="footer-links">
+      <li><a href="#">Explore</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 HUSH. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
